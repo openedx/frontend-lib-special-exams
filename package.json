@@ -1,6 +1,6 @@
 {
   "name": "@edx/frontend-lib-special-exams",
-  "version": "1.14.0",
+  "version": "0.0.0-dev",
   "description": "Special exams lib",
   "main": "dist/index.js",
   "release": {
@@ -37,7 +37,8 @@
   },
   "scripts": {
     "build": "make build",
-    "prepublishOnly": "npm run build",
+    "clean": "make clean",
+    "prepack": "npm run clean && npm run build",
     "semantic-release": "semantic-release",
     "i18n_extract": "formatjs extract --format ./i18n/formatter.js --ignore 'src/**/*.json' --out-file ./src/i18n/transifex_input.json 'src/**/*.js*' 'src/**/*.ts*'",
     "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
@@ -45,7 +46,8 @@
     "snapshot": "jest --updateSnapshot",
     "test": "jest --coverage --passWithNoTests",
     "test:watch": "jest --passWithNoTests --watch",
-    "types": "tsc --noEmit"
+    "types": "tsc --noEmit",
+    "watch:build": "nodemon --exec 'npm run build'"
   },
   "husky": {
     "hooks": {
@@ -100,6 +102,7 @@
     "identity-obj-proxy": "3.0.0",
     "jest": "29.7.0",
     "jest-environment-jsdom": "29.7.0",
+    "nodemon": "^3.1.14",
     "prop-types": "^15.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

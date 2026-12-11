@@ -1,8 +1,10 @@
 i18n = ./src/i18n
 
-build:
+clean:
 	rm -rf ./dist
-	./node_modules/.bin/tsc -p tsconfig.build.json
+
+build:
+	tsc -p tsconfig.build.json
 
 precommit:
 	npm run lint
