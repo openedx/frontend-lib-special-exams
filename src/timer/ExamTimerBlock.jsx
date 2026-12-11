@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Button, Alert, useToggle } from '@openedx/paragon';
+import {
+  Button, Alert, breakpoints, useMediaQuery, useToggle,
+} from '@openedx/paragon';
 import CountDownTimer from './CountDownTimer';
 import { ExamStatus, IS_STARTED_STATUS } from '../constants';
 import TimerProvider from './TimerProvider';
@@ -14,6 +16,12 @@ import {
   TIMER_REACHED_NULL,
 } from './events';
 
+// Keeps the timer and "End My Exam" in view while the learner scrolls through the exam. The bar sticks to the top of
+// its parent, which spans the whole sequence (or tab page). It is only sticky on large screens: below the lg
+// breakpoint it stacks into a column that would cover too much of the viewport. The z-index lifts it over the unit
+// content but leaves it under dropdowns (1000), such as the header's user menu, which can open over it.
+const STICKY_STYLE = { position: 'sticky', top: 0, zIndex: 1 };
+
 /**
  * Exam timer block component.
  */
@@ -26,6 +34,7 @@ const ExamTimerBlock = () => {
   const expireExam = useExpireExam();
   const stopExam = useStopExam();
   const submitExam = useSubmitExam();
+  const isSticky = useMediaQuery({ minWidth: breakpoints.large.minWidth });
 
   if (!attempt || !IS_STARTED_STATUS(attempt.attempt_status)) {
     return null;
@@ -64,7 +73,11 @@ const ExamTimerBlock = () => {
 
   return (
     <TimerProvider>
-      <Alert variant={alertVariant}>
+      <Alert
+        variant={alertVariant}
+        className={isSticky ? 'shadow-sm' : undefined}
+        style={isSticky ? STICKY_STYLE : undefined}
+      >
         <div
           className="d-flex justify-content-between flex-column flex-lg-row align-items-start"
           data-testid="exam-timer"
