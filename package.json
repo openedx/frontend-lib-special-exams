@@ -49,11 +49,6 @@
     "types": "tsc --noEmit",
     "watch:build": "nodemon --exec 'npm run build'"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run lint"
-    }
-  },
   "license": "AGPL-3.0",
   "homepage": "https://github.com/openedx/frontend-lib-special-exams",
   "bugs": {
@@ -98,7 +93,6 @@
     "eslint-plugin-jsx-a11y": "^6.2.3",
     "eslint-plugin-react": "^7.18.0",
     "eslint-plugin-react-hooks": "^4.0.0",
-    "husky": "3.1.0",
     "identity-obj-proxy": "3.0.0",
     "jest": "29.7.0",
     "jest-environment-jsdom": "29.7.0",
