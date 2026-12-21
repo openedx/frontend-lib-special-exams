@@ -2,6 +2,7 @@ import React from 'react';
 import MockAdapter from 'axios-mock-adapter';
 import { waitFor } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
+import { ResponsiveContext } from '@openedx/paragon';
 import { ExamTimerBlock } from './index';
 import {
   render, screen, fireEvent, act,
@@ -88,6 +89,26 @@ describe('ExamTimerBlock', () => {
       { specialExams },
     );
     expect(container.firstChild).not.toBeInTheDocument();
+  });
+
+  it.each([
+    [1200, true],
+    [992, true],
+    [991, false],
+    [375, false],
+  ])('at a %ipx-wide viewport, sticky is %s', (width, isSticky) => {
+    render(
+      <ResponsiveContext.Provider value={{ width }}>
+        <ExamTimerBlock />
+      </ResponsiveContext.Provider>,
+      { specialExams },
+    );
+
+    const timerBar = screen.getByRole('alert');
+    // Read the inline style directly: this jest-dom version's toHaveStyle does not recognise `position: sticky`.
+    expect(timerBar.style.position).toBe(isSticky ? 'sticky' : '');
+    expect(timerBar.style.top).toBe(isSticky ? '0px' : '');
+    expect(timerBar.classList.contains('shadow-sm')).toBe(isSticky);
   });
 
   it('changes behavior when clock time decreases low threshold', async () => {

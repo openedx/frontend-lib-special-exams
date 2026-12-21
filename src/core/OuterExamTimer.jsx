@@ -20,13 +20,15 @@ const ExamTimer = ({ courseId }) => {
     return null;
   }
 
+  // No wrapping element: the timer bar is sticky within its parent, so that parent must be the page content, not a
+  // wrapper only as tall as the bar.
   return (
-    <div className="d-flex flex-column justify-content-center">
+    <>
       {showTimer && (
         <ExamTimerBlock />
       )}
       {apiErrorMsg && <ExamAPIError />}
-    </div>
+    </>
   );
 };
 
