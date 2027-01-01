@@ -134,6 +134,34 @@ describe('SequenceExamWrapper', () => {
     expect(getByText('Set up and start your proctored exam.')).toBeInTheDocument();
   });
 
+  it('skip-proctoring button works when attempt status is DOWNLOAD_SOFTWARE_CLICKED', () => {
+    const specialExams = Factory.build('specialExams', {
+      allowProctoringOptOut: true,
+      exam: Factory.build('exam', {
+        type: ExamType.PROCTORED,
+        attempt: Factory.build('attempt', {
+          attempt_status: ExamStatus.DOWNLOAD_SOFTWARE_CLICKED,
+        }),
+      }),
+    });
+
+    const { getByTestId } = render(
+      <Instructions>
+        <div>Sequence</div>
+      </Instructions>,
+      { specialExams },
+    );
+
+    fireEvent.click(getByTestId('start-exam-without-proctoring-button'));
+    expect(
+      getByTestId('proctored-exam-instructions-title'),
+    ).toHaveTextContent(
+      'Are you sure you want to take this exam without proctoring?',
+    );
+    fireEvent.click(getByTestId('skip-cancel-exam-button'));
+    expect(getByTestId('start-exam-without-proctoring-button')).toBeInTheDocument();
+  });
+
   it('renders OnboardingErrorProctoredExamInstructions for proctored exam onboarding error', () => {
     // Mock IS_ONBOARDING_ERROR to return true for this test
     IS_ONBOARDING_ERROR.mockImplementation(() => true);

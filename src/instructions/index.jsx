@@ -63,7 +63,7 @@ const Instructions = ({ children }) => {
     case attemptStatus === ExamStatus.CREATED:
       return <DownloadSoftwareProctoredExamInstructions skipProctoredExam={toggleSkipProctoredExam} />;
     case attemptStatus === ExamStatus.DOWNLOAD_SOFTWARE_CLICKED:
-      return <DownloadSoftwareProctoredExamInstructions />;
+      return <DownloadSoftwareProctoredExamInstructions skipProctoredExam={toggleSkipProctoredExam} />;
     case attemptStatus === ExamStatus.READY_TO_START:
       return <ReadyToStartProctoredExamInstructions />;
     case attemptStatus === ExamStatus.READY_TO_SUBMIT:
